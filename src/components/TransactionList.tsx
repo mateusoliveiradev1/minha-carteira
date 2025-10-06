@@ -30,9 +30,9 @@ const TransactionList = memo(() => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-white to-slate-50/50 rounded-3xl shadow-xl border border-gray-200/50 p-8 backdrop-blur-sm">
+    <div className="bg-gradient-to-br from-white to-slate-50/50 dark:from-gray-800 dark:to-gray-900/50 rounded-3xl shadow-xl border border-gray-200/50 dark:border-gray-700/50 p-8 backdrop-blur-sm">
       <div className="flex items-center justify-between mb-8">
-        <h3 className="text-2xl font-bold text-gray-900">Transações Recentes</h3>
+        <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Transações Recentes</h3>
         <button 
           onClick={() => setIsModalOpen(true)}
           className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-2xl hover:from-blue-600 hover:to-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
@@ -44,7 +44,7 @@ const TransactionList = memo(() => {
       
       <div className="space-y-3">
         {recentTransactions.map((transaction) => (
-          <div key={transaction.id} className="flex items-center justify-between p-5 rounded-2xl hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/30 transition-all duration-300 hover:shadow-lg border border-transparent hover:border-blue-100/50">
+          <div key={transaction.id} className="flex items-center justify-between p-5 rounded-2xl hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/30 dark:hover:from-gray-700/50 dark:hover:to-gray-600/30 transition-all duration-300 hover:shadow-lg border border-transparent hover:border-blue-100/50 dark:hover:border-gray-600/50">
             <div className="flex items-center space-x-4">
               <div className={`p-3 rounded-2xl shadow-lg ${
                 transaction.type === 'income' 
@@ -59,12 +59,12 @@ const TransactionList = memo(() => {
               </div>
               
               <div>
-                <p className="font-semibold text-gray-900 text-lg">{transaction.description}</p>
+                <p className="font-semibold text-gray-900 dark:text-gray-100 text-lg">{transaction.description}</p>
                 <div className="flex items-center space-x-3 mt-2">
                   <span className={`px-3 py-1 text-sm font-medium rounded-full ${getCategoryColor(transaction.category)}`}>
                     {transaction.category}
                   </span>
-                  <span className="text-sm text-gray-500 font-medium">{formatDate(transaction.date)}</span>
+                  <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">{formatDate(transaction.date)}</span>
                 </div>
               </div>
             </div>
@@ -84,7 +84,7 @@ const TransactionList = memo(() => {
       
       {transactions.length === 0 && (
         <div className="text-center py-8">
-          <p className="text-gray-500">Nenhuma transação encontrada</p>
+          <p className="text-gray-500 dark:text-gray-400">Nenhuma transação encontrada</p>
         </div>
       )}
       

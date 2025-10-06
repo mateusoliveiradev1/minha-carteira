@@ -18,7 +18,7 @@ const BalanceCard = memo(() => {
   const isMonthlyPositive = monthlyChange >= 0;
 
   return (
-    <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 rounded-3xl p-4 sm:p-6 lg:p-8 text-white shadow-2xl border border-blue-400/30 backdrop-blur-sm relative overflow-hidden">
+    <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 dark:from-gray-700 dark:via-gray-800 dark:to-gray-900 rounded-3xl p-4 sm:p-6 lg:p-8 text-white shadow-2xl border border-blue-400/30 dark:border-gray-600/30 backdrop-blur-sm relative overflow-hidden">
       {/* Efeito de brilho sutil */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none"></div>
       <div className="relative z-10">

@@ -100,6 +100,92 @@
   --bg-gradient-card: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
 }
 
+/* === TEMA ESCURO === */
+.dark {
+  /* Azul Principal - Ajustado para dark mode */
+  --primary-50: #1e293b;
+  --primary-100: #334155;
+  --primary-200: #475569;
+  --primary-300: #64748b;
+  --primary-400: #94a3b8;
+  --primary-500: #3b9df4;
+  --primary-600: #60bef8;
+  --primary-700: #93d5fc;
+  --primary-800: #bfe3fd;
+  --primary-900: #dbeefe;
+
+  /* Verde - Mantém vibrância no escuro */
+  --success-50: #064e3b;
+  --success-100: #065f46;
+  --success-200: #047857;
+  --success-300: #059669;
+  --success-400: #10b981;
+  --success-500: #34d399;
+  --success-600: #6ee7b7;
+  --success-700: #a7f3d0;
+  --success-800: #d1fae5;
+  --success-900: #ecfdf5;
+
+  /* Vermelho - Mantém vibrância no escuro */
+  --danger-50: #7f1d1d;
+  --danger-100: #991b1b;
+  --danger-200: #b91c1c;
+  --danger-300: #dc2626;
+  --danger-400: #ef4444;
+  --danger-500: #f87171;
+  --danger-600: #fca5a5;
+  --danger-700: #fecaca;
+  --danger-800: #fee2e2;
+  --danger-900: #fef2f2;
+
+  /* Laranja - Mantém vibrância no escuro */
+  --warning-50: #7c2d12;
+  --warning-100: #9a3412;
+  --warning-200: #c2410c;
+  --warning-300: #ea580c;
+  --warning-400: #f97316;
+  --warning-500: #fb923c;
+  --warning-600: #fdba74;
+  --warning-700: #fed7aa;
+  --warning-800: #ffedd5;
+  --warning-900: #fff7ed;
+
+  /* Roxo - Mantém vibrância no escuro */
+  --purple-50: #581c87;
+  --purple-100: #6b21a8;
+  --purple-200: #7c3aed;
+  --purple-300: #9333ea;
+  --purple-400: #a855f7;
+  --purple-500: #c084fc;
+  --purple-600: #d8b4fe;
+  --purple-700: #e9d5ff;
+  --purple-800: #f3e8ff;
+  --purple-900: #faf5ff;
+
+  /* Cinza - Invertido para dark mode */
+  --gray-50: #0f172a;
+  --gray-100: #1e293b;
+  --gray-200: #334155;
+  --gray-300: #475569;
+  --gray-400: #64748b;
+  --gray-500: #94a3b8;
+  --gray-600: #cbd5e1;
+  --gray-700: #e2e8f0;
+  --gray-800: #f1f5f9;
+  --gray-900: #f8fafc;
+
+  /* Gradientes ajustados para dark mode */
+  --gradient-primary: linear-gradient(135deg, #3b9df4 0%, #60bef8 100%);
+  --gradient-success: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --gradient-danger: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  --gradient-warning: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  --gradient-purple: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+  
+  /* Gradientes de Fundo para dark mode */
+  --bg-gradient-light: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --bg-gradient-card: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
 /* Estilos globais */
 * {
   box-sizing: border-box;
@@ -144,7 +230,7 @@ p {
   }
 
   .btn-secondary {
-    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium py-3 px-6 rounded-xl border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-md transition-all duration-200;
+    @apply bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium py-3 px-6 rounded-xl border border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500 shadow-sm hover:shadow-md transition-all duration-200;
   }
 
   .btn-success {
@@ -156,11 +242,11 @@ p {
   }
 
   .card {
-    @apply bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow duration-300;
+    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 p-8 hover:shadow-xl transition-shadow duration-300;
   }
 
   .card-gradient {
-    @apply bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-all duration-300;
+    @apply bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 p-8 hover:shadow-xl transition-all duration-300;
   }
 
   .card-header {

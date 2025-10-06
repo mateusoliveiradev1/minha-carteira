@@ -42,9 +42,9 @@ const StatsCards = memo(() => {
       value: `R$ ${stats.monthlyIncome.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
       icon: TrendingUp,
       color: 'text-green-600',
-      bgColor: 'bg-gradient-to-br from-green-50 to-green-100/50',
-      borderColor: 'border-green-200/50',
-      iconBg: 'bg-green-100',
+      bgColor: 'bg-gradient-to-br from-green-50 to-green-100/50 dark:from-gray-800 dark:to-gray-700/50',
+      borderColor: 'border-green-200/50 dark:border-gray-600/50',
+      iconBg: 'bg-green-100 dark:bg-gray-700',
       change: '+12%'
     },
     {
@@ -52,9 +52,9 @@ const StatsCards = memo(() => {
       value: `R$ ${Math.abs(stats.monthlyExpenses).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
       icon: TrendingDown,
       color: 'text-red-600',
-      bgColor: 'bg-gradient-to-br from-red-50 to-red-100/50',
-      borderColor: 'border-red-200/50',
-      iconBg: 'bg-red-100',
+      bgColor: 'bg-gradient-to-br from-red-50 to-red-100/50 dark:from-gray-800 dark:to-gray-700/50',
+      borderColor: 'border-red-200/50 dark:border-gray-600/50',
+      iconBg: 'bg-red-100 dark:bg-gray-700',
       change: '-8%'
     },
     {
@@ -62,9 +62,9 @@ const StatsCards = memo(() => {
       value: stats.totalTransactions.toString(),
       icon: Calendar,
       color: 'text-blue-600',
-      bgColor: 'bg-gradient-to-br from-blue-50 to-blue-100/50',
-      borderColor: 'border-blue-200/50',
-      iconBg: 'bg-blue-100',
+      bgColor: 'bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-gray-800 dark:to-gray-700/50',
+      borderColor: 'border-blue-200/50 dark:border-gray-600/50',
+      iconBg: 'bg-blue-100 dark:bg-gray-700',
       change: '+5'
     },
     {
@@ -72,9 +72,9 @@ const StatsCards = memo(() => {
       value: `R$ ${stats.averageTransaction.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
       icon: DollarSign,
       color: 'text-purple-600',
-      bgColor: 'bg-gradient-to-br from-purple-50 to-purple-100/50',
-      borderColor: 'border-purple-200/50',
-      iconBg: 'bg-purple-100',
+      bgColor: 'bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-gray-800 dark:to-gray-700/50',
+      borderColor: 'border-purple-200/50 dark:border-gray-600/50',
+      iconBg: 'bg-purple-100 dark:bg-gray-700',
       change: '+3%'
     }
   ], [stats]);
@@ -87,8 +87,8 @@ const StatsCards = memo(() => {
           <div key={index} className={`${stat.bgColor} rounded-3xl shadow-xl border ${stat.borderColor || 'border-gray-200/50'} p-4 sm:p-6 lg:p-8 hover:shadow-2xl hover:scale-105 transition-all duration-300 backdrop-blur-sm`}>
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">{stat.title}</p>
-                <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-2 sm:mb-3">{stat.value}</p>
+                <p className="text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide mb-2">{stat.title}</p>
+                <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2 sm:mb-3">{stat.value}</p>
                 <p className={`text-xs sm:text-sm font-medium ${stat.color} flex items-center gap-1`}>
                   {stat.change} vs mês anterior
                 </p>

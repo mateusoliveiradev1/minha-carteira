@@ -63,8 +63,8 @@ const QuickActions = memo(() => {
   ];
 
   return (
-    <div className="bg-gradient-to-br from-white to-slate-50/50 rounded-3xl shadow-xl border border-gray-200/50 p-8 backdrop-blur-sm hover:shadow-2xl transition-all duration-300">
-      <h3 className="text-2xl font-bold text-gray-900 mb-8">Ações Rápidas</h3>
+    <div className="bg-gradient-to-br from-white to-slate-50/50 dark:from-gray-800 dark:to-gray-900/50 rounded-3xl shadow-xl border border-gray-200/50 dark:border-gray-700/50 p-8 backdrop-blur-sm hover:shadow-2xl transition-all duration-300">
+      <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-8">Ações Rápidas</h3>
       
       <div className="grid grid-cols-2 gap-6">
         {actions.map((action, index) => {

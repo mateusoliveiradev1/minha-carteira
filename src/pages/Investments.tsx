@@ -108,10 +108,24 @@ export default function Investments() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Basic validation
+    if (!formData.name.trim()) {
+      alert('Por favor, insira o nome do investimento');
+      return;
+    }
+    
+    if (!formData.type.trim()) {
+      alert('Por favor, selecione o tipo do investimento');
+      return;
+    }
+    
     const amountInvested = parseFloat(formData.amountInvested);
     const currentValue = parseFloat(formData.currentValue);
     
-    if (isNaN(amountInvested) || isNaN(currentValue) || amountInvested <= 0 || currentValue <= 0) return;
+    if (isNaN(amountInvested) || isNaN(currentValue) || amountInvested <= 0 || currentValue <= 0) {
+      alert('Por favor, insira valores válidos para os campos de valor');
+      return;
+    }
 
     const percentageReturn = ((currentValue - amountInvested) / amountInvested) * 100;
     const colors = ['#10B981', '#3B82F6', '#EF4444', '#F59E0B', '#8B5CF6', '#EC4899'];

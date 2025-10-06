@@ -71,13 +71,54 @@ export default function Reports() {
   };
 
   const exportToPDF = () => {
-    // Simulação de exportação
-    alert('Relatório exportado para PDF com sucesso!');
+    // Simulate PDF export with actual data
+    const reportData = {
+      period: selectedPeriod,
+      totalIncome: formatCurrency(totalIncome),
+      totalExpense: formatCurrency(totalExpense),
+      totalBalance: formatCurrency(totalBalance),
+      averageIncome: formatCurrency(averageMonthlyIncome),
+      averageExpense: formatCurrency(averageMonthlyExpense),
+      exportDate: new Date().toLocaleDateString('pt-BR')
+    };
+    
+    const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `relatorio-financeiro-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    alert('Relatório exportado com sucesso!');
   };
 
   const exportToExcel = () => {
-    // Simulação de exportação
-    alert('Relatório exportado para Excel com sucesso!');
+    // Simulate Excel export with CSV format
+    const csvData = [
+      ['Mês', 'Receita', 'Despesa', 'Saldo'],
+      ...mockReportData.map(data => [
+        data.month,
+        data.income.toString(),
+        data.expense.toString(),
+        data.balance.toString()
+      ])
+    ];
+    
+    const csvContent = csvData.map(row => row.join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `relatorio-financeiro-${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    alert('Relatório exportado para CSV com sucesso!');
   };
 
   const renderChart = () => {
